@@ -6,6 +6,10 @@ https://www.canva.com/design/DAHdERdUmT8/ipU7QPczzOE9lXlaecD_VQ/edit
 
 https://chatgpt.com/s/t_6b16fb83dacc819186d88eb1c6c0b991 for division of work
 
+
+
+
+
 ## Copyright and permission
 
 Copyright © 2026 Om Thakur and Trinav Sircar. All rights reserved in materials
