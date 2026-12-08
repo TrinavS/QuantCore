@@ -42,7 +42,7 @@
 </div>
 
 <style lang="scss">
-    @use "../styles/variables" as *;
+    @use "../../styles/variables" as *;
     .succ {
         color: $success;
     }
