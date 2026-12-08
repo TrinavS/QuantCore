@@ -3,6 +3,8 @@
     let userImage = $state("/images/user.jpg")
     let userName = $state("user name")
     let userUUID = $state("userUUID")
+    let userCompany = $state("Company")
+    let userRole = $state("role")
 </script>
 
 <div>
@@ -16,6 +18,10 @@
     <div>
         <h1>{userName}</h1>
         <p>{userUUID}</p>
+    </div>
+    <div>
+        <h2>Company: {userCompany}</h2>
+        <h2>Role : {userRole}</h2>
     </div>
 </div>
 
