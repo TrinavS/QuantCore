@@ -3,9 +3,9 @@
     // to search like what goes where
     let data = $state([
         {name: "Jindal", currPrice: 1234, changeINR: 12.36, changePer: 1.34},
-        {name: "Jin", currPrice: 1234, changeINR: 12.36, changePer: 1.34},
-        {name: "dal", currPrice: 1234, changeINR: 12.36, changePer: 1.34},
-        {name: "beek", currPrice: 1234, changeINR: 12.36, changePer: 1.34},
+        {name: "Adani Ports", currPrice: 4321, changeINR: 12.36, changePer: 1.34},
+        {name: "Jio Platforms", currPrice: 1234, changeINR: 12.36, changePer: 1.34},
+        {name: "Tata Motors PV", currPrice: 1234, changeINR: 12.36, changePer: 1.34},
         ])
     </script>
 
