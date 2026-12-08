@@ -6,3 +6,4 @@
 
 <Naming />
 <Overviewtable />
+<!--advanced chart features will be implemented later-->

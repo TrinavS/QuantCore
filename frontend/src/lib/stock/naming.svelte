@@ -11,6 +11,7 @@
     ];
     let profitInCurr = $state(42);
     let profitInPer = $state(1.3);
+    // this as well has to be dynamic just getting the views right
 </script>
 
 <h1>{name}</h1>
