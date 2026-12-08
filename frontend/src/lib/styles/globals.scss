@@ -4,3 +4,10 @@
 body{
     background-color: $primary;
 }
+
+.overview{
+    @include flex-center;
+    .naming{
+        
+    }
+}

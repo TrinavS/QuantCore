@@ -14,30 +14,37 @@
     // this as well has to be dynamic just getting the views right
 </script>
 
-<h1>{name}</h1>
-<h2>{currPrice}</h2>
-<p>{profitInCurr} at {profitInPer}%</p>
-{#if profitInCurr < 0}
-    <style>
-        p{ color: red;}
-    </style>
-{:else}
-    <style>
-        p{ color: green;}
-    </style>
-{/if}
-<Plot /* ... */ >
-    <GridY strokeDasharray="1,2" strokeOpacity={0.3} />
-    <Line
-        data={prices}
-        x="time"
-        y="price"
-        opacity={0.5}/>
-    <Dot
-        data={prices}
-        x="time"
-        y="price"
-        fill
-        // sort={{ channel: '-x' }} />
-        />
-</Plot>
+<div class="overview">
+    <div class="naming">
+        <h1>{name}</h1>
+        <h2>{currPrice}</h2>
+        <p class:succ={profitInCurr > 0} class:fail={profitInCurr <= 0}>
+            {profitInCurr} at {profitInPer}%
+        </p>    
+    </div>
+    <Plot /* ... */ >
+        <GridY strokeDasharray="1,2" strokeOpacity={0.3} />
+        <Line
+            data={prices}
+            x="time"
+            y="price"
+            opacity={0.5}/>
+        <Dot
+            data={prices}
+            x="time"
+            y="price"
+            fill
+            // sort={{ channel: '-x' }} />
+            />
+    </Plot>
+</div>
+
+<style lang="scss">
+    @use "../styles/variables" as *;
+    .succ {
+        color: $success;
+    }
+    .fail{
+        color: $failure;
+    }
+</style>
