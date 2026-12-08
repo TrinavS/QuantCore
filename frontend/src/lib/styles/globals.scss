@@ -6,8 +6,23 @@ body{
 }
 
 .overview{
-    @include flex-center;
+    display: grid;
+    grid-template-columns: 0.9fr 1.4fr;
+    align-items: center;
+    gap: 5rem;
+    width: 92%;
+    max-width: 1600px;
+    margin: 0 auto;
+
     .naming{
-        
+        @include flex-center;
+        flex-direction: column;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .chart{
+        width: 100%;
+        min-width: 0;
     }
 }

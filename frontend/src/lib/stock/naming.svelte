@@ -22,21 +22,23 @@
             {profitInCurr} at {profitInPer}%
         </p>    
     </div>
-    <Plot /* ... */ >
-        <GridY strokeDasharray="1,2" strokeOpacity={0.3} />
-        <Line
-            data={prices}
-            x="time"
-            y="price"
-            opacity={0.5}/>
-        <Dot
-            data={prices}
-            x="time"
-            y="price"
-            fill
-            // sort={{ channel: '-x' }} />
-            />
-    </Plot>
+    <div>
+        <Plot /* ... */  class="chart">
+            <GridY strokeDasharray="2,1" strokeOpacity={0.3} />
+            <Line
+                data={prices}
+                x="time"
+                y="price"
+                opacity={0.5}/>
+            <Dot
+                data={prices}
+                x="time"
+                y="price"
+                fill
+                // sort={{ channel: '-x' }} />
+                />
+        </Plot>
+    </div>
 </div>
 
 <style lang="scss">
