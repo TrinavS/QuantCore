@@ -5,13 +5,12 @@
 </script>
 
 <h1>{name}</h1>
+<p>{profitInCurr} at {profitInPer}%</p>
 {#if profitInCurr < 0}
-    <p>{profitInCurr} at {profitInPer}%</p>
     <style>
         p{ color: red;}
     </style>
 {:else}
-    <p>{profitInCurr} at {profitInPer}%</p>    
     <style>
         p{ color: green;}
     </style>
