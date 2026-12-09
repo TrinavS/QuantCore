@@ -17,6 +17,7 @@ import Navbutton from "./navbutton.svelte";
         display: flex;
         align-items: center;
         gap: 12px;
+        position: sticky;
 
         padding: 16px 32px;
 
