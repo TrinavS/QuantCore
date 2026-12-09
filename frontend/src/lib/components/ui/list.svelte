@@ -9,7 +9,7 @@
         ])
     </script>
 
-<div class="stock-list">
+<div class="stock-list" >
     {#each data as item}
         <div class="stock-row">
             <h3>{item.name}</h3>
