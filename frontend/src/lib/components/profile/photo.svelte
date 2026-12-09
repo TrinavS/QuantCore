@@ -7,7 +7,7 @@
     let userRole = $state("role")
 </script>
 
-<div>
+<div class="topbar">
     <div class="frame">
         {#if imageExist}
             <img src={userImage} alt={userName} onerror={() => imageExist = false} />
@@ -20,8 +20,8 @@
         <p>{userUUID}</p>
     </div>
     <div>
-        <h2>Company: {userCompany}</h2>
-        <h2>Role : {userRole}</h2>
+        <h4><b>Company:</b> {userCompany}</h4>
+        <h4><b>Role:</b> {userRole}</h4>
     </div>
 </div>
 
