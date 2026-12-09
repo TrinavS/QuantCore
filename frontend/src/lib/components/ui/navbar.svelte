@@ -5,9 +5,9 @@ import Navbutton from "./navbutton.svelte";
 <div>
     <h1>Quant Core</h1>
 
-    <Navbutton title="Home"/>
-    <Navbutton title="Markets"/>
-    <Navbutton title="Portfolio"/>
+    <Navbutton title="Home" href="/stock-info"/>
+    <Navbutton title="Markets" href="/market"/>
+    <Navbutton title="Portfolio" href="/portfolio"/>
 </div>
 
 <style lang="scss">

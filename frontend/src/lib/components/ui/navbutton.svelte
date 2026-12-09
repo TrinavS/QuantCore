@@ -1,9 +1,11 @@
 <script lang="ts">
-    let { title }: { title: string } = $props()
+    import { goto } from "$app/navigation";
+
+    let { title, href }: { title: string, href: string } = $props()
 </script>
 
 <div>
-    <button>
+    <button onclick={() => goto(href)}>
         {title}
     </button>
 </div>
