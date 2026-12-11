@@ -1,0 +1,4 @@
+class Role:
+    OWNER = "OWNER"
+    ANALYST = "ANALYST"
+    ACCOUNTANT = "ACCOUNTANT"
