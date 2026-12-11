@@ -1,9 +1,10 @@
-from flask import Blueprint, request
+from flask import Blueprint, request, jsonify
 
-from flask_jwt_extended import create_access_token, get_jwt_identity, jwt_required
+from flask_jwt_extended import create_access_token, get_jwt_identity, set_access_cookies
 from src.utils.role_required import role_required
 
 from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError, VerificationError
 from sqlalchemy import select
 
 from sqlalchemy import select
@@ -48,7 +49,7 @@ def register():
         if not organisation: return {"status": False, "message": "This organisation doesn't exist"}, 403
         if user: return {"status": False, "message": "This email is already registered"}, 403
 
-        organisation_id = organisation.org_id
+        organisation_id = owner.organisation_id
 
         try:
             user = User(
@@ -68,3 +69,55 @@ def register():
             return {"status": False, "message": f"{str(e)}"}, 500
 
     
+@auth_bp.post("/login")
+def login():
+
+    data = request.get_json(silent=True) or {}
+
+    email = data.get("email")
+    password = data.get("password")
+
+    if not email:
+        return {"status": False, "message": "Email is required"}, 400
+
+    if not password:
+        return {"status": False, "message": "Password is required"}, 400
+
+    if not isinstance(email, str) or not isinstance(password, str):
+        return {"status": False, "message": "Invalid input"}, 400
+
+    email = email.strip().lower()
+
+    with SessionLocal() as db:
+
+        user = db.scalar(
+            select(User).where(User.email == email)
+        )
+
+        if not user:
+            return {"status": False, "message": "Invalid email or password"}, 401
+
+        try:
+            password_hasher.verify(user.password_hash, password)
+
+        except (VerifyMismatchError, VerificationError):
+            return {"status": False, "message": "Invalid email or password"}, 401
+
+        access_token = create_access_token(
+            identity=str(user.id)
+        )
+
+        response = jsonify({
+            "status": True,
+            "message": "Login successful",
+            "user": {
+                "id": str(user.id),
+                "email": user.email,
+                "role_id": user.role_id,
+                "organisation_id": str(user.organisation_id)
+            }
+        })
+
+        set_access_cookies(response, access_token)
+
+        return response, 200
