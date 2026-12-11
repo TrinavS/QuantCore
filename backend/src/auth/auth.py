@@ -9,7 +9,8 @@ from sqlalchemy import select
 
 from sqlalchemy import select
 from src.db.db import SessionLocal
-from src.models import User, Organisation
+from src.models import User, Organisation, Role
+from uuid import uuid4
 
 import re
 
@@ -19,12 +20,12 @@ password_hasher = PasswordHasher()
 
 @auth_bp.post("/add")
 @role_required("OWNER")
-def register():
+def register_user():
     owner_id = get_jwt_identity()
     data = request.get_json(silent=True) or {}
 
-    email = data.get("email")
-    password = data.get("password")
+    email: str = data.get("email")
+    password: str = data.get("password")
     role_id = data.get("role")
 
 
@@ -71,7 +72,6 @@ def register():
     
 @auth_bp.post("/login")
 def login():
-
     data = request.get_json(silent=True) or {}
 
     email = data.get("email")
@@ -121,3 +121,85 @@ def login():
         set_access_cookies(response, access_token)
 
         return response, 200
+
+@auth_bp.post("/register")
+def register():
+    data = request.get_json(silent=True) or {}
+
+    email = data.get("email")
+    password = data.get("password")
+    organisation_name = data.get("organisation_name")
+
+    if not email: return {"status": False, "message": "email not in request"}, 400
+    if not password: return {"status": False, "message": "password not in request"}, 400
+    if not organisation_name: return {"status": False, "message": "organisation name not in request"}, 400
+
+    if not isinstance(email, str) or not isinstance(password, str):
+        return {"status": False, "message": "email and password should be of string type"}, 403
+
+    email = email.strip().lower()
+
+    pattern = r'[A-Za-z0-9]+@[\w]+\.[\w]+'
+
+    if not bool(re.match(pattern=pattern, string=email)): return {"status": False, "message": "This is not a valid email address"}, 403
+
+    with SessionLocal() as db:
+        org = db.scalar(select(Organisation).where(Organisation.org_name == organisation_name))
+        if org: return {"status": False, "message": "Please create an organisation with different name"}, 403
+        user = db.scalar(
+            select(User).where(User.email == email)
+        )
+
+        if user:
+            return {
+                "status": False,
+                "message": "Email is already registered"
+            }, 409
+
+        owner_role = db.scalar(
+            select(Role).where(Role.name == "OWNER")
+        )
+
+        if not owner_role:
+            return {
+                "status": False,
+                "message": "OWNER role does not exist"
+            }, 500
+
+        try:
+            user_id = uuid4()
+            organisation_id = uuid4()
+
+            org = Organisation(
+                id=organisation_id,
+                org_name=organisation_name.strip(),
+                owner_id=user_id
+            )
+
+            user = User(
+                id=user_id,
+                email=email,
+                password_hash=password_hasher.hash(password),
+                role_id=owner_role.id,
+                organisation_id=organisation_id
+            )
+
+            db.add(org)
+            db.flush()
+
+            db.add(user)
+            db.commit()
+
+            return {
+                "status": True,
+                "message": "Organisation registered successfully",
+                "user_id": str(user.id),
+                "organisation_id": str(org.id)
+            }, 201
+
+        except Exception:
+            db.rollback()
+            return {
+                "status": False,
+                "message": "Registration failed"
+            }, 500
