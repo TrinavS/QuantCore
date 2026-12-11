@@ -1,11 +1,23 @@
 import os
 
 from dotenv import load_dotenv
-from supabase import create_client, Client
+from sqlalchemy import create_engine
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 load_dotenv()
 
-supabase: Client = create_client(
-    os.getenv("SUPABASE_URL"),
-    os.getenv("SUPABASE_PUBLISHABLE_KEY")
+
+class Base(DeclarativeBase):
+    pass
+
+
+engine = create_engine(
+    os.getenv("DATABASE_URL"),
+    pool_pre_ping=True
+)
+
+SessionLocal = sessionmaker(
+    bind=engine,
+    autoflush=False,
+    expire_on_commit=False
 )
