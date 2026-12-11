@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
 
-from flask_jwt_extended import create_access_token, get_jwt_identity, set_access_cookies
+from flask_jwt_extended import create_access_token, get_jwt_identity, set_access_cookies, jwt_required
 from src.utils.role_required import role_required
 
 from argon2 import PasswordHasher
@@ -203,3 +203,33 @@ def register():
                 "status": False,
                 "message": "Registration failed"
             }, 500
+
+
+@auth_bp.get("/me")
+@jwt_required()
+def me():
+    user_id = get_jwt_identity()
+
+    with SessionLocal() as db:
+        user = db.get(User, user_id)
+
+        if not user:
+            return jsonify({
+                "status": False,
+                "message": "User not found"
+            }), 404
+
+        role = db.get(Role, user.role_id)
+        organisation = db.get(Organisation, user.organisation_id)
+
+        return jsonify({
+            "status": True,
+            "message": "Authenticated",
+            "user": {
+                "id": str(user.id),
+                "email": user.email,
+                "role": role.name,
+                "organisation_id": str(user.organisation_id),
+                "organisation_name": organisation.org_name
+            }
+        }), 200
