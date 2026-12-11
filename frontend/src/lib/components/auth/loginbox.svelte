@@ -1,7 +1,7 @@
 <script lang="ts">
     import Buttonf from "../ui/buttonf.svelte";
-    import Buttons from "../ui/buttons.svelte";
     import { api } from "#lib/api.ts";
+    import { goto } from "$app/navigation";
 
     let email = $state("");
     let password = $state("");
@@ -19,6 +19,10 @@
             });
 
             console.log(response.message);
+
+            await api.get("/api/auth/me");
+
+            await goto("/market");
 
         } catch (err) {
             error = err instanceof Error ? err.message : "Login failed";
