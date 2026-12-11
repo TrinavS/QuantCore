@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Plot, GridY, Line, Dot } from 'svelteplot';
+    import { Plot, GridY, AreaY, Dot } from 'svelteplot';
     let name = $state("Jindal steel");
     let currPrice = $state(1679);
     let prices = [
@@ -11,6 +11,7 @@
     ];
     let profitInCurr = $state(42);
     let profitInPer = $state(1.3);
+    let profit = $derived(profitInCurr > 0);
     // this as well has to be dynamic just getting the views right
 </script>
 
@@ -25,11 +26,13 @@
     <div>
         <Plot /* ... */  class="chart">
             <GridY strokeDasharray="2,1" strokeOpacity={0.3} />
-            <Line
+            <AreaY
                 data={prices}
                 x="time"
                 y="price"
-                opacity={0.5}/>
+                opacity={0.3}
+                fill={profit ? "green" : "red"}
+                />
             <Dot
                 data={prices}
                 x="time"
