@@ -1,15 +1,15 @@
 from flask import Blueprint, request, jsonify
 
 from flask_jwt_extended import create_access_token, get_jwt_identity, set_access_cookies, jwt_required
-from src.utils.role_required import role_required
+from backend.src.utils.role_required import role_required
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError, VerificationError
 from sqlalchemy import select
 
 from sqlalchemy import select
-from src.db.db import SessionLocal
-from src.models import User, Organisation, Role
+from backend.src.db.db import SessionLocal
+from backend.src.models import User, Organisation, Role
 from uuid import uuid4
 
 import re

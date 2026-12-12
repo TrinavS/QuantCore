@@ -125,3 +125,93 @@
         </p>
     {/if}
 </div>
+<style lang="scss">
+    div {
+        box-sizing: border-box;
+    }
+
+    div:has(> h2) {
+        width: 100%;
+        max-width: 420px;
+        margin: 4rem auto;
+        padding: 2.5rem;
+        background: #FFFFFF;
+        border: 1px solid #E3E7F0;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(35, 48, 80, 0.06);
+    }
+
+    h2 {
+        color: #263452;
+        font-size: 1.7rem;
+        font-weight: 700;
+        margin: 0 0 2rem;
+    }
+
+    h4 {
+        color: #485675;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin: 1.2rem 0 0.5rem;
+    }
+
+    input {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 1px solid #D9DFEB;
+        border-radius: 8px;
+        background: #F8F9FC;
+        color: #263452;
+        font: inherit;
+        outline: none;
+        transition: 0.2s ease;
+
+        &:focus {
+            border-color: #5267D9;
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(82, 103, 217, 0.12);
+        }
+    }
+
+    p {
+        margin-top: 1.5rem;
+        color: #69758F;
+        font-size: 0.9rem;
+    }
+
+    p.error {
+        color: #D14343;
+        margin-bottom: 0;
+    }
+
+    p.success {
+        color: #21865B;
+        margin-bottom: 0;
+    }
+
+    p button {
+        border: none;
+        background: transparent;
+        color: #5267D9;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0;
+
+        &:hover {
+            color: #394EBB;
+            text-decoration: underline;
+        }
+    }
+
+    :global(button) {
+        margin-top: 1.5rem;
+    }
+
+    @media (max-width: 480px) {
+        div:has(> h2) {
+            margin: 2rem auto;
+            padding: 1.5rem;
+        }
+    }
+</style>

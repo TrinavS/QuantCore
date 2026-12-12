@@ -4,8 +4,8 @@ from flask import jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from sqlalchemy import select
 
-from src.db.db import SessionLocal
-from src.models import User, Role
+from backend.src.db.db import SessionLocal
+from backend.src.models import User, Role
 
 
 def role_required(*allowed_roles):
